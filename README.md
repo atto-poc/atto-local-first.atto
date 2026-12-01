@@ -45,3 +45,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Local store, operation journal, sync coordinator, conflict resolver. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with offline notes and append-only local operations; exchange causal summaries and missing deltas; use explicit merge policy and atomic local commits.
+
+### Executable acceptance workload
+Create/edit same note offline on two replicas, reconnect with duplicate and reordered deltas, restart each and compare state.
+
+### Formal obligations
+Convergence under eventual delivery, durability under storage assumptions and idempotent sync. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Local write latency, sync bandwidth and recovery time. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
